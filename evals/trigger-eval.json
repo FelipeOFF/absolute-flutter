@@ -1,0 +1,22 @@
+[
+  {"query": "i'm starting a new flutter app for a food delivery startup and i want the project set up properly from day one so it scales — folders, state management, the works", "should_trigger": true},
+  {"query": "add a screen that lists products from our /catalog endpoint and lets you tap one to open a detail page", "should_trigger": true},
+  {"query": "wire up firebase cloud messaging so we get push notifications, and when the user taps one it should open the right screen", "should_trigger": true},
+  {"query": "create a use case in my flutter app that fetches the user profile and handles the loading and error states properly", "should_trigger": true},
+  {"query": "set up branch deep links so a shared link opens a specific item inside the app even on a cold start", "should_trigger": true},
+  {"query": "my flutter project is a mess of setState everywhere, can you help me move it to a proper architecture with view models and a clean separation of layers?", "should_trigger": true},
+  {"query": "scaffold a login feature for me: phone number input, an otp step, and it calls our auth api", "should_trigger": true},
+  {"query": "i need a repository layer over dio for our rest api, with automatic token refresh when we get a 401", "should_trigger": true},
+  {"query": "add go_router navigation with a bottom nav bar and a couple of auth-guarded routes", "should_trigger": true},
+  {"query": "set up get_it dependency injection so each screen gets its view model injected instead of me newing them up everywhere", "should_trigger": true},
+  {"query": "fix this null check exception in my dart list sorting helper, it throws when the input is empty", "should_trigger": false},
+  {"query": "write a python script to parse a csv of flutter package download stats and chart the top 10", "should_trigger": false},
+  {"query": "my flutter widget test is failing with 'pumpAndSettle timed out after 10 minutes', any idea what's going on?", "should_trigger": false},
+  {"query": "build me a react native checkout screen with stripe, expo managed workflow", "should_trigger": false},
+  {"query": "how do i bump the heap size for the dart analysis server in vs code, it keeps choking on my repo", "should_trigger": false},
+  {"query": "design a postgres schema for a music streaming backend with artists, tracks and playlists", "should_trigger": false},
+  {"query": "explain the difference between hot reload and hot restart in flutter and when each one loses state", "should_trigger": false},
+  {"query": "translate these 20 ui strings in my flutter app to spanish and put them in the arb file", "should_trigger": false},
+  {"query": "update the app icon and the splash screen assets for my flutter release build on both platforms", "should_trigger": false},
+  {"query": "my codemagic ci keeps failing on flutter build ipa with a signing error, can you look at the yaml?", "should_trigger": false}
+]

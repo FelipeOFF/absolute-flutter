@@ -9,3 +9,7 @@ Thumbs.db
 *-workspace/
 optim/
 *.log
+
+# Python caches from the scripts/ tooling
+__pycache__/
+*.pyc
