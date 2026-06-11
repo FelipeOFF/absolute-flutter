@@ -68,6 +68,7 @@ Read ONLY the reference that matches the concern in play. Each is self-contained
 |---|---|
 | architecture | `references/01-architecture.md` |
 | dart-conventions | `references/02-dart-conventions.md` |
+| model-freezed | `references/13-model-freezed.md` |
 | di | `references/03-di.md` |
 | usecases | `references/04-usecases.md` |
 | repository | `references/05-repository.md` |
@@ -76,6 +77,7 @@ Read ONLY the reference that matches the concern in play. Each is self-contained
 | mvvm-rxnotifier | `references/08-mvvm-rxnotifier.md` |
 | design-system | `references/09-design-system.md` |
 | extensions | `references/10-extensions.md` |
+| i18n | `references/14-i18n.md` |
 | navigation | `references/11-navigation.md` |
 | push-deeplink | `references/12-push-deeplink.md` |
 
@@ -91,10 +93,12 @@ the entry point; they keep the token footprint small.
 | `/af-usecase` | Add a single use case (extends `AbstractUseCase`, `Either<AppError,T>`) and wire it into a Controller + DI. | `references/04-usecases.md` |
 | `/af-gateway` | Set up or extend the dio gateway/client/interceptor/endpoints backend-call layer. | `references/06-gateway-backend.md` |
 | `/af-repository` | Add a repository (interface + impl + DTO mapper + envelope decode) and its DI binding. | `references/05-repository.md` |
+| `/af-model` | Add a data model: freezed + json_serializable DTO (req/res), `@JsonValue` enum, sealed/union, custom `JsonConverter`, plain domain entity + `toEntity()` mapper; run build_runner. | `references/13-model-freezed.md` |
 | `/af-di` | Wire dependency injection: add or order an `AbstractBinding` (get_it) for a layer or feature. | `references/03-di.md` |
 | `/af-navigation` | Add a `go_router` route via the enum route table + per-feature `BaseNavigation` + context push extension. | `references/11-navigation.md` |
 | `/af-push-deeplink` | Set up the full push notifications (FCM + local notifications, 3 lifecycle handlers) and deep-link (Branch + deferred-nav) stack. | `references/12-push-deeplink.md` |
 | `/af-design-system` | Set up the design system: `ThemeExtension` token palettes accessed via `BuildContext` extensions (`context.colors`/`text`/`icons`), atoms. | `references/09-design-system.md` |
+| `/af-i18n` | Add a localized string (edit ARB -> `dart run intl_utils:generate` -> `context.s.key`) or set up i18n from scratch incl MaterialApp wiring. | `references/14-i18n.md` |
 | `/af-map-project` | Map the user's EXISTING Flutter project and report which parts of this architecture are present, missing, or refactorable, with a prioritized adoption plan. | `references/01-architecture.md` |
 
 ## How to use this skill efficiently

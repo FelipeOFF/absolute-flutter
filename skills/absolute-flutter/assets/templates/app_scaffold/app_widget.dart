@@ -13,9 +13,11 @@
 // are rename anchors: a generator may swap in the real names.
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'package:app/design_system/theme/app_colors.dart';
 import 'package:app/design_system/theme/app_text.dart';
+import 'package:app/generated/l10n.dart';
 import 'package:app/navigation/app_router.dart';
 
 class AppWidget extends StatelessWidget {
@@ -27,6 +29,18 @@ class AppWidget extends StatelessWidget {
       title: 'App',
       debugShowCheckedModeBanner: false,
       theme: _buildTheme(),
+      // i18n: the generated AppLocalizations delegate + the three framework
+      // delegates so Material/Cupertino widgets and text direction localize too.
+      localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      // Derived from the .arb files — never hand-listed. This stateless variant
+      // follows the device locale only. For runtime locale switching (a mutable
+      // Locale + LocaleChangeService), see references/14-i18n.md.
+      supportedLocales: AppLocalizations.delegate.supportedLocales,
       routerConfig: AppRouter.config,
     );
   }

@@ -14,7 +14,7 @@
   {"query": "my flutter widget test is failing with 'pumpAndSettle timed out after 10 minutes', any idea what's going on?", "should_trigger": false},
   {"query": "build me a react native checkout screen with stripe, expo managed workflow", "should_trigger": false},
   {"query": "how do i bump the heap size for the dart analysis server in vs code, it keeps choking on my repo", "should_trigger": false},
-  {"query": "design a postgres schema for a music streaming backend with artists, tracks and playlists", "should_trigger": false},
+  {"query": "design a postgres schema for an e-commerce backend with orders, products and customers", "should_trigger": false},
   {"query": "explain the difference between hot reload and hot restart in flutter and when each one loses state", "should_trigger": false},
   {"query": "translate these 20 ui strings in my flutter app to spanish and put them in the arb file", "should_trigger": false},
   {"query": "update the app icon and the splash screen assets for my flutter release build on both platforms", "should_trigger": false},

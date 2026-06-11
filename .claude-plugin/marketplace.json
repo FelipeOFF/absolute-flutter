@@ -1,0 +1,15 @@
+{
+  "name": "absolute-flutter",
+  "owner": {
+    "name": "Felipe Oliveira"
+  },
+  "plugins": [
+    {
+      "name": "absolute-flutter",
+      "source": "./",
+      "description": "Scaffold & refactor Flutter apps into a layered clean architecture: rx_notifier MVVM, AbstractUseCase + Either<AppError,T>, I*Repository pairs, freezed models, dio gateway, get_it DI, drift TTL cache, go_router, i18n (intl_utils), FCM push + Branch deep links. Includes 10 /af-* commands.",
+      "version": "0.1.0",
+      "keywords": ["flutter", "dart", "clean-architecture", "mvvm", "rx_notifier", "scaffolding", "i18n", "freezed"]
+    }
+  ]
+}

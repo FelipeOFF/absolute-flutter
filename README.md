@@ -11,6 +11,9 @@ It teaches Claude to produce Flutter code in a consistent, batteries-included sh
   `Either<AppError, T>` error funnel (via `dartz`).
 - **Repositories** — `I*Repository` interface/impl pairs with DTO mappers and a
   `ResponseDTO<T>` envelope.
+- **Models (freezed)** — immutable `@freezed` + `json_serializable` DTOs
+  (req/res), `@JsonValue` enums, sealed/union types, custom `JsonConverter`s, and
+  plain domain entities with a `toEntity()` mapper.
 - **Gateway / backend calls** — a tiered `dio` client (logged / non-logged),
   interceptor stack (auth, refresh-on-401, retry, logging), HTTP/2 + SSL pinning,
   and a gRPC variant.
@@ -24,6 +27,9 @@ It teaches Claude to produce Flutter code in a consistent, batteries-included sh
   three app lifecycles, plus a deferred-navigation deep-link pipeline.
 - **Design system** — `ThemeExtension` token palettes accessed through a single
   `BuildContext` extension (`context.colors`, `context.text`, `context.icons`).
+- **i18n** — localization via `intl_utils`: ARB sources compiled to a typed
+  `AppLocalizations` class, a `context.s` accessor, and a runtime
+  `LocaleChangeService`.
 
 ## How it works
 
@@ -32,6 +38,36 @@ The skill uses **progressive disclosure** to stay token-efficient: a thin
 needed. Copy-paste-ready Dart skeletons live under
 `skills/absolute-flutter/assets/templates/` so Claude renames anchors instead of
 regenerating code from scratch.
+
+## Libraries used
+
+The skill builds on a fixed set of packages, each mapped to the concern it
+powers:
+
+| Library | Concern it powers |
+|---|---|
+| `rx_notifier` | MVVM `Controller` view models / reactive state observed by `RxBuilder`. |
+| `dartz` | `Either<AppError, T>` result funnel in use cases. |
+| `dio` + `dio_http2_adapter` | Gateway / backend calls over HTTP/2. |
+| `get_it` | Dependency injection (modular `AbstractBinding`s). |
+| `drift` | Cache / persistence with TTL. |
+| `flutter_secure_storage` | Secure storage of tokens and secrets. |
+| `go_router` | Navigation via the enum route table. |
+| `freezed` + `freezed_annotation` | Immutable models, sealed/union types. |
+| `json_serializable` + `json_annotation` | JSON (de)serialization for DTOs. |
+| `equatable` | Value equality (e.g. deep-link data classes). |
+| `intl` + `intl_utils` | i18n — ARB sources and `AppLocalizations` codegen. |
+| `flutter_localizations` | Localization delegates (Material / Widgets / Cupertino). |
+| `firebase_messaging` + `firebase_core` | Push notifications (FCM). |
+| `flutter_local_notifications` | Rendering local / foreground notifications. |
+| `flutter_branch_sdk` | Deep links. |
+| `build_runner` | Codegen runner for freezed / json_serializable. |
+
+Exact pinned versions for the codegen-relevant subset (freezed, json,
+rx_notifier, drift, intl, go_router, dio, get_it, dartz, build_runner) live in
+the pubspec template (`assets/templates/config/pubspec.partial.yaml`); the
+remaining packages are standard pub deps added per app. `flutter_localizations`
+ships with the Flutter SDK (no version pin).
 
 ## Commands
 
@@ -50,10 +86,53 @@ regenerating code from scratch.
 
 ## Install
 
-Clone into your Claude Code plugins directory, or add it as a plugin in your own
-marketplace, then enable the `absolute-flutter` plugin. Once enabled, the skill
-triggers automatically on Flutter app-structure work, and the `/af-*` commands
-become available.
+The repo works two ways: as a portable **skill** (auto-triggers on Flutter work;
+bundles the reference docs + Dart templates) via the cross-agent `skills` CLI, or
+as a full **Claude Code plugin** (the skill **plus** the `/af-*` slash commands).
+
+### Skill — any agent (`npx skills`: Claude Code / Codex / opencode)
+
+[`npx skills`](https://github.com/vercel-labs/skills) installs the skill into any
+supported agent. Pass `-a` once per agent; add `-g` to install globally.
+
+```bash
+# see what's in the repo
+npx skills add FelipeOFF/absolute-flutter --list
+
+# Claude Code
+npx skills add FelipeOFF/absolute-flutter --skill absolute-flutter -a claude-code
+
+# Codex
+npx skills add FelipeOFF/absolute-flutter --skill absolute-flutter -a codex
+
+# opencode
+npx skills add FelipeOFF/absolute-flutter --skill absolute-flutter -a opencode
+
+# all three at once, globally
+npx skills add FelipeOFF/absolute-flutter --skill absolute-flutter -g \
+  -a claude-code -a codex -a opencode
+```
+
+Install locations: `.claude/skills/` (Claude Code), `.agents/skills/` (Codex &
+opencode, project scope), `~/.codex/skills/` and `~/.config/opencode/skills/`
+(their globals).
+
+> `npx skills` installs the **skill** (the auto-triggering references + templates).
+> It does **not** install the `/af-*` slash commands — those are Claude Code
+> plugin commands. Use the plugin install below to get them.
+
+### Plugin — Claude Code (skill + `/af-*` commands)
+
+Add the repo as a plugin marketplace, then install the plugin:
+
+```bash
+/plugin marketplace add FelipeOFF/absolute-flutter
+/plugin install absolute-flutter@absolute-flutter
+```
+
+This enables the skill **and** the ten `/af-*` commands. Slash commands are a
+Claude Code feature; on Codex / opencode the skill alone applies the same
+architecture, just without the command shortcuts.
 
 ## Structure
 
