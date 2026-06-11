@@ -1,0 +1,11 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local optimization / eval artifacts (never part of the skill)
+*-workspace/
+optim/
+*.log

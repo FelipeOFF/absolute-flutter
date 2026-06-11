@@ -1,0 +1,16 @@
+{
+  "name": "absolute-flutter",
+  "version": "0.1.0",
+  "description": "Scaffolds and refactors Flutter/Dart mobile apps into a production-grade layered clean architecture (rx_notifier MVVM controllers, AbstractUseCase + Either<AppError,T> error funnel, I*Repository pairs, dio gateway/client tiers, get_it modular DI, drift TTL cache, go_router navigation, FCM push + Branch deep links). Use it when building a new Flutter app from zero, adding a vertical feature slice (page/controller/usecase/repository/gateway/DI/route), wiring push notifications or deep links, or mapping an existing Flutter project toward this architecture.",
+  "author": {
+    "name": "Felipe Oliveira"
+  },
+  "keywords": [
+    "flutter",
+    "dart",
+    "clean-architecture",
+    "mvvm",
+    "rx_notifier",
+    "scaffolding"
+  ]
+}
